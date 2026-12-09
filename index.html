@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTW Studyplanner – FIW Studienplanung nach StuPO 2024 | Team 3</title>
+  <meta
+    name="description"
+    content="Projektwebsite zum HTW Studyplanner (Team 3, FIW, B34.1 Softwareentwicklungsprojekt WiSe 2026/27): Semesterplanung mit automatischer StuPO-Prüfung für Studierende und anonymisierte Statistiken für Lehrende."
+  >
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Direkt zum Inhalt springen</a>
+
+  <!-- Sticky Header & Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="HTW Studyplanner Startseite">
+        <img class="brand-icon" src="./assets/favicon.svg" alt="" width="36" height="36">
+        <span class="brand-text">
+          <span class="brand-title">HTW Studyplanner</span>
+          <span class="brand-badge">FIW · Team 3</span>
+        </span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Navigationsmenü öffnen"
+      >
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <path class="nav-toggle-open" d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z" fill="currentColor" />
+          <path class="nav-toggle-close" d="M18.3 5.71L12 12l6.3 6.29-1.41 1.42L10.59 13.4 4.29 19.71 2.88 18.3 9.17 12 2.88 5.71 4.29 4.3 10.59 10.6l6.3-6.3z" fill="currentColor" />
+        </svg>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Hauptnavigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#idee">Idee</a></li>
+          <li><a class="nav-link" href="#funktionen">Funktionen</a></li>
+          <li><a class="nav-link" href="#einblicke">Einblicke</a></li>
+          <li><a class="nav-link" href="#architektur">Architektur</a></li>
+          <li><a class="nav-link" href="#verlauf">Verlauf</a></li>
+          <li><a class="nav-link" href="#team">Team</a></li>
+        </ul>
+        <a
+          class="btn btn-outline nav-cta"
+          href="https://github.com/fiw-softwareentwicklungsprojekt-team3"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path fill="currentColor" d="M12 2C6.48 2 2 6.58 2 12.26c0 4.54 2.87 8.39 6.84 9.75.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.49-1.11-1.49-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.31.1-2.73 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.26C22 6.58 17.52 2 12 2z" />
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero-Sektion (US-66) -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="card placeholder-card" data-reveal>
+          <span class="section-kicker">Softwareentwicklungsprojekt (B34.1) · WiSe 2026/27 · Team 3</span>
+          <h1>HTW Studyplanner</h1>
+          <p class="section-subtitle">
+            Grundgerüst der Projektwebsite – Hero-Bereich und interaktives App-Mockup folgen in US-66.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sektion 1: Idee & Studienplan-Miniatur (US-67) -->
+    <section class="section section-alt" id="idee">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <p class="section-kicker">Ausgangssituation &amp; Projektziel</p>
+          <h2>Idee</h2>
+          <p class="section-subtitle">Dieser Bereich wird in US-67 mit Problem-/Lösungsvergleich und Studienplan-Übersicht befüllt.</p>
+        </div>
+        <div class="card placeholder-card" data-reveal>
+          <p>Platzhalter für Sektion „Idee“ (US-67).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sektion 2: Rollen & Funktionen (US-68) -->
+    <section class="section" id="funktionen">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <p class="section-kicker">Zwei Rollen – ein System</p>
+          <h2>Funktionen</h2>
+          <p class="section-subtitle">Dieser Bereich wird in US-68 mit der Übersicht für Studierende und Lehrende befüllt.</p>
+        </div>
+        <div class="card placeholder-card" data-reveal>
+          <p>Platzhalter für Sektion „Funktionen“ (US-68).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sektion 3: Interaktive Einblicke (US-69, US-70, US-71) -->
+    <section class="section section-alt" id="einblicke">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <p class="section-kicker">Einblicke in die Anwendung</p>
+          <h2>Einblicke</h2>
+          <p class="section-subtitle">Dieser Bereich wird in US-69, US-70 und US-71 mit den interaktiven Demos befüllt.</p>
+        </div>
+        <div class="card placeholder-card" data-reveal>
+          <p>Platzhalter für Sektion „Einblicke“ (US-69 bis US-71).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sektion 4: Architektur & Tech-Stack (US-72) -->
+    <section class="section" id="architektur">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <p class="section-kicker">Technik &amp; Qualität</p>
+          <h2>Architektur</h2>
+          <p class="section-subtitle">Dieser Bereich wird in US-72 mit Architekturdiagramm, Kennzahlen und Tech-Stack befüllt.</p>
+        </div>
+        <div class="card placeholder-card" data-reveal>
+          <p>Platzhalter für Sektion „Architektur“ (US-72).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sektion 5: Projektverlauf (US-73) -->
+    <section class="section section-alt" id="verlauf">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <p class="section-kicker">Agile Umsetzung</p>
+          <h2>Verlauf</h2>
+          <p class="section-subtitle">Dieser Bereich wird in US-73 mit der Scrum-Timeline über alle 5 Sprints befüllt.</p>
+        </div>
+        <div class="card placeholder-card" data-reveal>
+          <p>Platzhalter für Sektion „Verlauf“ (US-73).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sektion 6: Projektteam & Kontext (US-73) -->
+    <section class="section" id="team">
+      <div class="container">
+        <div class="section-header" data-reveal>
+          <p class="section-kicker">Team 3 · WiSe 2026/27</p>
+          <h2>Team</h2>
+          <p class="section-subtitle">Dieser Bereich wird in US-73 mit den Team-Karten und dem Hochschulkontext befüllt.</p>
+        </div>
+        <div class="card placeholder-card" data-reveal>
+          <p>Platzhalter für Sektion „Team“ (US-73).</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/favicon.svg" alt="" width="28" height="28">
+        <div>
+          <strong>HTW Studyplanner · Team 3</strong>
+          <p>Studierendenprojekt im Modul B34.1 (WiSe 2026/27) – kein offizielles Angebot der Hochschulverwaltung.</p>
+        </div>
+      </div>
+
+      <div class="footer-meta">
+        <span>Geltungsbereich: Vollzeitstudium nach FIW-StuPO 2024</span>
+        <div class="footer-links">
+          <a href="https://github.com/fiw-softwareentwicklungsprojekt-team3" target="_blank" rel="noopener noreferrer">GitHub-Organisation</a>
+          <a href="#top">Nach oben</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
