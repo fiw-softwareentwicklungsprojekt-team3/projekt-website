@@ -1,0 +1,71 @@
+# Prüft Syntax, relative Pfade, erforderliche Dateien und DOM-IDs bei jedem Push und PR
+name: Website CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  website:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Code auschecken
+        uses: actions/checkout@v4
+
+      - name: Node.js 24 einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: JavaScript-Syntax prüfen
+        run: node --check script.js
+
+      - name: HTML, Pfade, Assets und Element-IDs prüfen
+        run: |
+          node -e "
+          const fs = require('fs');
+          const path = require('path');
+
+          const requiredFiles = ['index.html', 'styles.css', 'script.js', 'assets/favicon.svg'];
+          const missingFiles = requiredFiles.filter((f) => !fs.existsSync(f));
+          if (missingFiles.length > 0) {
+            console.error('Fehlende Dateien:', missingFiles);
+            process.exit(1);
+          }
+
+          const html = fs.readFileSync('index.html', 'utf8');
+          const css = fs.readFileSync('styles.css', 'utf8');
+          const js = fs.readFileSync('script.js', 'utf8');
+
+          if (!css.includes('[hidden]')) {
+            console.error('styles.css muss eine [hidden]-Regel enthalten.');
+            process.exit(1);
+          }
+
+          const rootPathMatches = html.match(/(src|href)=[\"']\/[^/][^\"']*[\"']/g) || [];
+          if (rootPathMatches.length > 0) {
+            console.error('Absolute Root-Pfade in index.html gefunden:', rootPathMatches);
+            process.exit(1);
+          }
+
+          const localAssets = [...html.matchAll(/(src|href)=[\"']\.\/([^\"'#?]+)[\"']/g)].map((m) => m[2]);
+          const missingAssets = [...new Set(localAssets)].filter((rel) => !fs.existsSync(path.join('.', rel)));
+          if (missingAssets.length > 0) {
+            console.error('Fehlende lokale Assets:', missingAssets);
+            process.exit(1);
+          }
+
+          const referencedIds = [...new Set([...js.matchAll(/getElementById\([\"']([^\"']+)[\"']\)/g)].map((m) => m[1]))];
+          const missingIds = referencedIds.filter((id) => !html.includes('id=\"' + id + '\"'));
+          if (missingIds.length > 0) {
+            console.error('Fehlende DOM-IDs in index.html:', missingIds);
+            process.exit(1);
+          }
+
+          console.log('Website-CI erfolgreich:', {
+            checkedFiles: requiredFiles.length,
+            checkedAssets: new Set(localAssets).size,
+            checkedIds: referencedIds.length
+          });
+          "
