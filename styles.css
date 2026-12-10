@@ -1,8 +1,9 @@
 :root {
   --htw-green: #76B900;
-  --htw-green-dark: #588b00;
+  --htw-green-dark: #467000;
   --htw-green-soft: #eef6de;
   --htw-blue: #0082D1;
+  --htw-blue-dark: #0070B8;
   --htw-blue-soft: #e6f3fc;
   --htw-orange: #FF5F00;
   --htw-orange-soft: #fff0e5;
@@ -253,8 +254,8 @@ a {
 }
 
 .btn-secondary:hover {
-  border-color: var(--htw-blue);
-  color: var(--htw-blue);
+  border-color: var(--htw-blue-dark);
+  color: var(--htw-blue-dark);
 }
 
 .btn-outline {
