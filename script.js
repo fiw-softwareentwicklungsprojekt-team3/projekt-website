@@ -404,9 +404,13 @@
     const countBadge = config.countId ? document.getElementById(config.countId) : null;
     const tableWrap = config.tableWrapId ? document.getElementById(config.tableWrapId) : null;
     const tableBody = document.getElementById(config.tableBodyId);
+    const cardsContainer = config.cardsId ? document.getElementById(config.cardsId) : null;
     const emptyHint = config.emptyHintId ? document.getElementById(config.emptyHintId) : null;
 
     if (!tableBody || !semSelect || !typeSelect || !termSelect) return;
+
+    const mobileQuery =
+      typeof window.matchMedia === 'function' ? window.matchMedia('(max-width: 600px)') : null;
 
     const state = {
       semester: '',
@@ -436,7 +440,7 @@
       closeBtn.addEventListener('click', (event) => {
         event.stopPropagation();
         state.selectedCode = null;
-        renderTable(restoreFocusCode);
+        renderCatalog(restoreFocusCode);
       });
       header.appendChild(closeBtn);
       panel.appendChild(header);
@@ -489,34 +493,7 @@
       return panel;
     }
 
-    function renderTable(focusRowCode = null) {
-      const filtered = MODULES.filter(matchesFilters);
-      const hasFilters = Boolean(state.semester || state.type || state.term);
-
-      if (resetBtn) resetBtn.disabled = !hasFilters;
-      if (countBadge) countBadge.textContent = `${filtered.length} von ${MODULES.length} Modulen`;
-
-      tableBody.replaceChildren();
-
-      if (filtered.length === 0) {
-        if (emptyHint && tableWrap) {
-          tableWrap.hidden = true;
-          emptyHint.hidden = false;
-        } else {
-          const tr = createEl('tr');
-          const td = createEl('td', '', 'Keine Module für die gewählten Filter gefunden.');
-          td.colSpan = 7;
-          tr.appendChild(td);
-          tableBody.appendChild(tr);
-        }
-        return;
-      }
-
-      if (emptyHint && tableWrap) {
-        tableWrap.hidden = false;
-        emptyHint.hidden = true;
-      }
-
+    function renderTableRows(filtered, focusCode) {
       const rowByCode = new Map();
 
       filtered.forEach((mod) => {
@@ -544,7 +521,7 @@
 
         const toggle = (restoreFocus) => {
           state.selectedCode = state.selectedCode === mod.code ? null : mod.code;
-          renderTable(restoreFocus ? mod.code : null);
+          renderCatalog(restoreFocus ? mod.code : null);
         };
 
         tr.addEventListener('click', () => toggle(false));
@@ -568,8 +545,98 @@
         }
       });
 
-      if (focusRowCode && rowByCode.has(focusRowCode)) {
-        rowByCode.get(focusRowCode).focus();
+      if (focusCode && rowByCode.has(focusCode)) {
+        rowByCode.get(focusCode).focus();
+      }
+    }
+
+    function renderCardItems(filtered, focusCode) {
+      const triggerByCode = new Map();
+
+      filtered.forEach((mod) => {
+        const isSelected = state.selectedCode === mod.code;
+        const card = createEl('article', `real-mod-card${isSelected ? ' real-mod-card--selected' : ''}`);
+        card.setAttribute('role', 'listitem');
+
+        const trigger = createEl('button', 'real-mod-card__trigger');
+        trigger.type = 'button';
+        trigger.setAttribute('aria-expanded', String(isSelected));
+        trigger.setAttribute('aria-label', `Details zu Modul ${mod.code} ${isSelected ? 'ausblenden' : 'anzeigen'}`);
+
+        const top = createEl('div', 'real-mod-card__top');
+        top.appendChild(createEl('strong', 'real-mod-card__code', mod.code));
+        top.appendChild(
+          createEl('span', `real-type-badge${mod.type === 'WP' ? ' real-type-badge--wp' : ''}`, mod.type)
+        );
+        const chevron = createEl('span', 'real-mod-card__chevron', isSelected ? '▴' : '▾');
+        chevron.setAttribute('aria-hidden', 'true');
+        top.appendChild(chevron);
+
+        const name = createEl('div', 'real-mod-card__name', mod.name);
+
+        const meta = createEl('div', 'real-mod-card__meta');
+        meta.appendChild(createEl('span', '', `${mod.semester}. Sem.`));
+        meta.appendChild(createEl('span', '', `${mod.lp} LP`));
+        meta.appendChild(createEl('span', 'real-mod-card__term', mod.term));
+        meta.appendChild(createEl('span', '', `${formatSws(mod)} SWS`));
+
+        trigger.append(top, name, meta);
+        trigger.addEventListener('click', () => {
+          state.selectedCode = state.selectedCode === mod.code ? null : mod.code;
+          renderCatalog(mod.code);
+        });
+
+        triggerByCode.set(mod.code, trigger);
+        card.appendChild(trigger);
+
+        if (isSelected) {
+          card.appendChild(buildDetailPanel(mod, mod.code));
+        }
+
+        cardsContainer.appendChild(card);
+      });
+
+      if (focusCode && triggerByCode.has(focusCode)) {
+        triggerByCode.get(focusCode).focus();
+      }
+    }
+
+    function renderCatalog(focusCode = null) {
+      const filtered = MODULES.filter(matchesFilters);
+      const hasFilters = Boolean(state.semester || state.type || state.term);
+
+      if (resetBtn) resetBtn.disabled = !hasFilters;
+      if (countBadge) countBadge.textContent = `${filtered.length} von ${MODULES.length} Modulen`;
+
+      tableBody.replaceChildren();
+      if (cardsContainer) cardsContainer.replaceChildren();
+
+      if (filtered.length === 0) {
+        if (emptyHint && (tableWrap || cardsContainer)) {
+          if (tableWrap) tableWrap.hidden = true;
+          if (cardsContainer) cardsContainer.hidden = true;
+          emptyHint.hidden = false;
+        } else {
+          const tr = createEl('tr');
+          const td = createEl('td', '', 'Keine Module für die gewählten Filter gefunden.');
+          td.colSpan = 7;
+          tr.appendChild(td);
+          tableBody.appendChild(tr);
+        }
+        return;
+      }
+
+      if (emptyHint) emptyHint.hidden = true;
+
+      const useCards = Boolean(cardsContainer && mobileQuery && mobileQuery.matches);
+      if (useCards) {
+        if (tableWrap) tableWrap.hidden = true;
+        cardsContainer.hidden = false;
+        renderCardItems(filtered, focusCode);
+      } else {
+        if (cardsContainer) cardsContainer.hidden = true;
+        if (tableWrap) tableWrap.hidden = false;
+        renderTableRows(filtered, focusCode);
       }
     }
 
@@ -578,7 +645,7 @@
       state.type = typeSelect.value;
       state.term = termSelect.value;
       state.selectedCode = null;
-      renderTable();
+      renderCatalog();
     }
 
     semSelect.addEventListener('change', onFilterChange);
@@ -594,7 +661,11 @@
       });
     }
 
-    renderTable();
+    if (mobileQuery && typeof mobileQuery.addEventListener === 'function') {
+      mobileQuery.addEventListener('change', () => renderCatalog());
+    }
+
+    renderCatalog();
   }
 
   initShowcaseTabs();
@@ -607,6 +678,7 @@
     countId: 'demo-catalog-count',
     tableWrapId: 'demo-catalog-table-wrap',
     tableBodyId: 'demo-catalog-table-body',
+    cardsId: 'demo-catalog-cards',
     emptyHintId: 'demo-catalog-empty',
     initialSelectedCode: 'B34',
   });
