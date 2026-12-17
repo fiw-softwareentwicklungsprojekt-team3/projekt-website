@@ -858,3 +858,80 @@ a {
     grid-column: auto;
   }
 }
+
+/* ===== US-72: Architekturdiagramm (Inline-SVG) ===== */
+.arch-diagram {
+  margin: 0;
+}
+
+/* Der Container scrollt waagerecht, wenn das Fenster schmaler als das Diagramm ist */
+.arch-scroll {
+  overflow-x: auto;
+  padding: 1rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--card-bg);
+  box-shadow: var(--shadow-sm);
+}
+
+.arch-svg {
+  display: block;
+  width: 100%;
+  min-width: 1100px;
+  height: auto;
+}
+
+/* Gruppen (Frontend, Backend, Service-Schicht) gestrichelt umrandet */
+.arch-gruppe {
+  fill: var(--surface-alt);
+  stroke: var(--text-muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+
+.arch-knoten {
+  stroke: var(--text-muted);
+  stroke-width: 1.5;
+}
+
+/* Farben pro Bereich nur als Hintergrund; der Text bleibt dunkel */
+.arch-knoten-rolle { fill: var(--htw-orange-soft); }
+.arch-knoten-frontend { fill: var(--htw-blue-soft); }
+.arch-knoten-backend { fill: var(--htw-green-soft); }
+.arch-knoten-db { fill: var(--card-bg); }
+
+.arch-linie {
+  stroke: var(--text-muted);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.arch-pfeilspitze {
+  fill: var(--text-muted);
+}
+
+.arch-text {
+  fill: var(--text-main);
+  font-size: 14px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.arch-text-klein {
+  fill: var(--text-muted);
+  font-size: 13px;
+  text-anchor: middle;
+}
+
+.arch-text-gruppe {
+  fill: var(--text-main);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.arch-diagram figcaption {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
