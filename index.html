@@ -329,6 +329,34 @@
           </div>
           <figcaption>Vereinfachte Darstellung nach docs/architektur.mmd im Backend-Repository.</figcaption>
         </figure>
+
+        <!-- Kennzahlen: Stand 17.12.2026.
+             Tabellen: CREATE TABLE in den Flyway-Migrationen V1 bis V4 (Backend, src/main/resources/db/migration).
+             Coverage: JaCoCo-Regel in der pom.xml des Backends (INSTRUCTION, mindestens 0,70).
+             Swagger: springdoc, erreichbar unter /swagger-ui.html. CI: Workflows in den drei Repositories. -->
+        <h3 class="block-titel" id="kennzahlen-titel">Qualität in Zahlen</h3>
+        <ul class="kpi-grid" role="list" aria-labelledby="kennzahlen-titel" data-reveal>
+          <li class="card kpi-card">
+            <p class="kpi-value">10</p>
+            <p class="kpi-label">Datenbank-Tabellen</p>
+            <p class="kpi-text">Das Schema wird mit Flyway-Migrationen versioniert.</p>
+          </li>
+          <li class="card kpi-card">
+            <p class="kpi-value">≥ 70 %</p>
+            <p class="kpi-label">JaCoCo-Coverage</p>
+            <p class="kpi-text">Der Backend-Build schlägt fehl, wenn die Testabdeckung unter 70 % fällt.</p>
+          </li>
+          <li class="card kpi-card">
+            <p class="kpi-value">OpenAPI</p>
+            <p class="kpi-label">Swagger-UI</p>
+            <p class="kpi-text">Die REST-API ist automatisch dokumentiert und direkt ausprobierbar.</p>
+          </li>
+          <li class="card kpi-card">
+            <p class="kpi-value">CI</p>
+            <p class="kpi-label">GitHub Actions</p>
+            <p class="kpi-text">Build und Tests laufen bei jedem Push und Pull Request.</p>
+          </li>
+        </ul>
       </div>
     </section>
 
