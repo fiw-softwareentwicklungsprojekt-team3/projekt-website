@@ -83,12 +83,136 @@
       <div class="container">
         <div class="section-header" data-reveal>
           <p class="section-kicker">Ausgangssituation &amp; Projektziel</p>
-          <h2>Idee</h2>
-          <p class="section-subtitle">Dieser Bereich wird in US-67 mit Problem-/Lösungsvergleich und Studienplan-Übersicht befüllt.</p>
+          <h2>Warum ein eigener Studyplanner für FIW?</h2>
+          <p class="section-subtitle">Der HTW Studyplanner verbindet die Informationen der StuPO 2024 mit einer verständlichen, automatisch geprüften Studienplanung.</p>
         </div>
-        <div class="card placeholder-card" data-reveal>
-          <p>Platzhalter für Sektion „Idee“ (US-67).</p>
+
+        <div class="idea-comparison" data-reveal>
+          <article class="card comparison-card">
+            <p class="comparison-label">Bisherige Ausgangssituation</p>
+            <h3>Informationen an verschiedenen Stellen</h3>
+            <ul>
+              <li>Das <strong>LSF</strong> zeigt Lehrveranstaltungen und Belegungen.</li>
+              <li>Im <strong>StuPO-PDF</strong> stehen Studienplan und formale Voraussetzungen.</li>
+              <li><strong>Eigene Notizen</strong> helfen, den individuellen Fortschritt und offene Module im Blick zu behalten.</li>
+            </ul>
+            <p class="comparison-summary">Der Zusammenhang zwischen Modulen und Voraussetzungen muss dabei selbst zusammengesucht und geprüft werden.</p>
+          </article>
+
+          <article class="card comparison-card comparison-card-solution">
+            <p class="comparison-label">Die Lösung</p>
+            <h3>Ein Studienplan, der mitdenkt</h3>
+            <ul>
+              <li>Semester und Module übersichtlich an einem Ort planen.</li>
+              <li>Notwendige und empfohlene Voraussetzungen direkt am Modul nachvollziehen.</li>
+              <li>Die automatische Regelprüfung zeigt, ob die Planung zur StuPO passt.</li>
+            </ul>
+            <p class="comparison-summary">So wird sichtbar, was bereits möglich ist und welche Schritte zum Studienabschluss noch fehlen.</p>
+          </article>
         </div>
+
+        <div class="study-plan-heading">
+          <div>
+            <p class="section-kicker">FIW-StuPO 2024 · Vollzeit</p>
+            <h3>Der Studienverlauf in sechs Semestern</h3>
+            <p class="section-subtitle">Wähle ein Modul aus, um Fachsemester, Bereich, Leistungspunkte und Voraussetzungen anzuzeigen.</p>
+          </div>
+          <a class="source-link" href="https://bauingenieurwesen.htw-berlin.de/fileadmin/HTW/Zentral/Rechtsstelle/Amtliche_Mitteilungsblaetter/2024/08_24.pdf" target="_blank" rel="noopener noreferrer">StuPO 2024 (PDF)</a>
+        </div>
+
+        <div class="study-plan-legend" aria-label="Legende der Modulbereiche und Voraussetzungen">
+          <span class="legend-item"><span class="legend-swatch area-computer" aria-hidden="true"></span>Informatik</span>
+          <span class="legend-item"><span class="legend-swatch area-business" aria-hidden="true"></span>Wirtschaft/BWL</span>
+          <span class="legend-item"><span class="legend-swatch area-awe" aria-hidden="true"></span>AWE/Sprachen</span>
+          <span class="legend-item"><span class="legend-swatch area-practice" aria-hidden="true"></span>Praxis/Projekt</span>
+          <span class="legend-divider" aria-hidden="true"></span>
+          <span class="legend-item"><span class="requirement-key requirement-required">NV/RStPO</span>notwendig</span>
+          <span class="legend-item"><span class="requirement-key requirement-recommended">EV</span>empfohlen</span>
+          <span class="legend-item"><span class="requirement-key requirement-none">Frei</span>keine ausgewiesene Voraussetzung</span>
+        </div>
+
+        <div class="study-plan" aria-label="Modulübersicht des FIW-Studiengangs nach Fachsemester">
+          <section class="semester-row" aria-labelledby="semester-6">
+            <h4 class="semester-label" id="semester-6">6. Sem.</h4>
+            <div class="semester-modules">
+              <button type="button" class="module-tile area-computer" data-code="B61" data-title="Modellierung von Informationssystemen" data-area="Informatik" data-lp="5" data-semester="6" data-prerequisites="EV: B33 Datenbanksysteme; B51 Human Computer Interaction" data-prerequisite-status="recommended" aria-pressed="false"><span class="module-code">B61</span><span class="module-title">Modellierung von Informationssystemen</span><span class="module-meta"><span>5 LP</span><span class="requirement-key requirement-recommended">EV</span></span></button>
+              <button type="button" class="module-tile area-business" data-code="B62" data-title="BWL 3: Berufspraxis IT-Wirtschaft" data-area="Wirtschaft/BWL" data-lp="5" data-semester="6" data-prerequisites="EV: B14 BWL 1: Grundlagen der BWL; B25 BWL 2: Rechnungswesen" data-prerequisite-status="recommended" aria-pressed="false"><span class="module-code">B62</span><span class="module-title">BWL 3: Berufspraxis IT-Wirtschaft</span><span class="module-meta"><span>5 LP</span><span class="requirement-key requirement-recommended">EV</span></span></button>
+              <button type="button" class="module-tile area-awe" data-code="B63" data-title="AWE-Modul 1" data-area="AWE/Sprachen" data-lp="2" data-semester="6" data-prerequisites="Keine ausgewiesenen Voraussetzungen." data-prerequisite-status="none" aria-pressed="false"><span class="module-code">B63</span><span class="module-title">AWE-Modul 1</span><span class="module-meta"><span>2 LP</span><span class="requirement-key requirement-none">Frei</span></span></button>
+              <button type="button" class="module-tile area-awe" data-code="B64" data-title="AWE-Modul 2" data-area="AWE/Sprachen" data-lp="2" data-semester="6" data-prerequisites="Keine ausgewiesenen Voraussetzungen." data-prerequisite-status="none" aria-pressed="false"><span class="module-code">B64</span><span class="module-title">AWE-Modul 2</span><span class="module-meta"><span>2 LP</span><span class="requirement-key requirement-none">Frei</span></span></button>
+              <button type="button" class="module-tile module-tile-wide area-practice" data-code="B65" data-title="Bachelorseminar und Abschlusskolloquium" data-area="Praxis/Projekt" data-lp="3" data-semester="6" data-prerequisites="NV: B66 Bachelorarbeit bestanden und mindestens 177 LP; die Voraussetzungen dürfen im selben Semester erfüllt werden." data-prerequisite-status="required" aria-pressed="false"><span class="module-code">B65</span><span class="module-title">Bachelorseminar und Abschlusskolloquium</span><span class="module-meta"><span>3 LP</span><span class="requirement-key requirement-required">NV</span></span></button>
+              <button type="button" class="module-tile module-tile-wide area-practice" data-code="B66" data-title="Bachelorarbeit" data-area="Praxis/Projekt" data-lp="12" data-semester="6" data-prerequisites="NV: mindestens 151 LP; RStPO: alle Module der Semester 1–3 müssen bestanden sein." data-prerequisite-status="required" aria-pressed="false"><span class="module-code">B66</span><span class="module-title">Bachelorarbeit</span><span class="module-meta"><span>12 LP</span><span class="requirement-key requirement-required">NV/RStPO</span></span></button>
+            </div>
+          </section>
+
+          <section class="semester-row" aria-labelledby="semester-5">
+            <h4 class="semester-label" id="semester-5">5. Sem.</h4>
+            <div class="semester-modules">
+              <button type="button" class="module-tile area-computer" data-code="B51" data-title="Human Computer Interaction" data-area="Informatik" data-lp="5" data-semester="5" data-prerequisites="EV: B32 Software-Engineering 2" data-prerequisite-status="recommended" aria-pressed="false"><span class="module-code">B51</span><span class="module-title">Human Computer Interaction</span><span class="module-meta"><span>5 LP</span><span class="requirement-key requirement-recommended">EV</span></span></button>
+              <button type="button" class="module-tile area-computer" data-code="B52" data-title="Verteilte Systeme" data-area="Informatik" data-lp="5" data-semester="5" data-prerequisites="EV: B24 Webtechnologien; B31 Data Science" data-prerequisite-status="recommended" aria-pressed="false"><span class="module-code">B52</span><span class="module-title">Verteilte Systeme</span><span class="module-meta"><span>5 LP</span><span class="requirement-key requirement-recommended">EV</span></span></button>
+              <button type="button" class="module-tile area-computer" data-code="B53" data-title="Datenschutz und Datensicherheit" data-area="Informatik" data-lp="5" data-semester="5" data-prerequisites="EV: B12 Rechnerarchitektur/Betriebssysteme" data-prerequisite-status="recommended" aria-pressed="false"><span class="module-code">B53</span><span class="module-title">Datenschutz und Datensicherheit</span><span class="module-meta"><span>5 LP</span><span class="requirement-key requirement-recommended">EV</span></span></button>
+              <button type="button" class="module-tile area-computer" data-code="B54" data-title="Wahlpflichtmodul (Wirtschafts-)Informatik 2" data-area="Informatik" data-lp="5" data-semester="5" data-prerequisites="Keine ausgewiesenen Voraussetzungen." data-prerequisite-status="none" aria-pressed="false"><span class="module-code">B54</span><span class="module-title">Wahlpflichtmodul (Wirtschafts-)Informatik 2</span><span class="module-meta"><span>5 LP</span><span class="requirement-key requirement-none">Frei</span></span></button>
+              <button type="button" class="module-tile area-computer" data-code="B55" data-title="Informatik und Gesellschaft" data-area="Informatik" data-lp="5" data-semester="5" data-prerequisites="EV: B42 Wissenschaftliches Schreiben" data-prerequisite-status="recommended" aria-pressed="false"><span class="module-code">B55</span><span class="module-title">Informatik und Gesellschaft</span><span class="module-meta"><span>5 LP</span><span class="requirement-key requirement-recommended">EV</span></span></button>
+              <button type="button" class="module-tile area-practice" data-code="B56" data-title="Projekte in der Wirtschaft" data-area="Praxis/Projekt" data-lp="6" data-semester="5" data-prerequisites="NV: B34 Softwareentwicklungsprojekt; EV: B21 Programmierung 2" data-prerequisite-status="required" aria-pressed="false"><span class="module-code">B56</span><span class="module-title">Projekte in der Wirtschaft</span><span class="module-meta"><span>6 LP</span><span class="requirement-key requirement-required">NV</span></span></button>
+            </div>
+          </section>
+
+          <section class="semester-row" aria-labelledby="semester-4">
+            <h4 class="semester-label" id="semester-4">4. Sem.</h4>
+            <div class="semester-modules">
+              <button type="button" class="module-tile area-computer" data-code="B41" data-title="Wahlpflichtmodul (Wirtschafts-)Informatik 1" data-area="Informatik" data-lp="5" data-semester="4" data-prerequisites="Keine ausgewiesenen Voraussetzungen." data-prerequisite-status="none" aria-pressed="false"><span class="module-code">B41</span><span class="module-title">Wahlpflichtmodul (Wirtschafts-)Informatik 1</span><span class="module-meta"><span>5 LP</span><span class="requirement-key requirement-none">Frei</span></span></button>
+              <button type="button" class="module-tile area-practice" data-code="B42" data-title="Wissenschaftliches Schreiben" data-area="Praxis/Projekt" data-lp="5" data-semester="4" data-prerequisites="Keine ausgewiesenen Voraussetzungen." data-prerequisite-status="none" aria-pressed="false"><span class="module-code">B42</span><span class="module-title">Wissenschaftliches Schreiben</span><span class="module-meta"><span>5 LP</span><span class="requirement-key requirement-none">Frei</span></span></button>
+              <button type="button" class="module-tile module-tile-wide area-practice" data-code="B43" data-title="Fachpraktikum" data-area="Praxis/Projekt" data-lp="20" data-semester="4" data-prerequisites="NV: mindestens 60 LP (StuPO § 11 Abs. 4)." data-prerequisite-status="required" aria-pressed="false"><span class="module-code">B43</span><span class="module-title">Fachpraktikum</span><span class="module-meta"><span>20 LP</span><span class="requirement-key requirement-required">NV</span></span></button>
+            </div>
+          </section>
+
+          <section class="semester-row" aria-labelledby="semester-3">
+            <h4 class="semester-label" id="semester-3">3. Sem.</h4>
+            <div class="semester-modules">
+              <button type="button" class="module-tile area-computer" data-code="B31" data-title="Data Science" data-area="Informatik" data-lp="5" data-semester="3" data-prerequisites="EV: B13 Grundlegende Konzepte der Informatik" data-prerequisite-status="recommended" aria-pressed="false"><span class="module-code">B31</span><span class="module-title">Data Science</span><span class="module-meta"><span>5 LP</span><span class="requirement-key requirement-recommended">EV</span></span></button>
+              <button type="button" class="module-tile area-computer" data-code="B32" data-title="Software-Engineering 2" data-area="Informatik" data-lp="5" data-semester="3" data-prerequisites="EV: B23 Software-Engineering 1" data-prerequisite-status="recommended" aria-pressed="false"><span class="module-code">B32</span><span class="module-title">Software-Engineering 2</span><span class="module-meta"><span>5 LP</span><span class="requirement-key requirement-recommended">EV</span></span></button>
+              <button type="button" class="module-tile area-computer" data-code="B33" data-title="Datenbanksysteme" data-area="Informatik" data-lp="5" data-semester="3" data-prerequisites="EV: B24 Webtechnologien" data-prerequisite-status="recommended" aria-pressed="false"><span class="module-code">B33</span><span class="module-title">Datenbanksysteme</span><span class="module-meta"><span>5 LP</span><span class="requirement-key requirement-recommended">EV</span></span></button>
+              <button type="button" class="module-tile area-practice" data-code="B34" data-title="Softwareentwicklungsprojekt" data-area="Praxis/Projekt" data-lp="10" data-semester="3" data-prerequisites="NV: B11 Programmierung 1; EV: B21 Programmierung 2 und B24 Webtechnologien" data-prerequisite-status="required" aria-pressed="true"><span class="module-code">B34</span><span class="module-title">Softwareentwicklungsprojekt</span><span class="module-meta"><span>10 LP</span><span class="requirement-key requirement-required">NV + EV</span></span></button>
+              <button type="button" class="module-tile area-practice" data-code="B35" data-title="Projektmanagement" data-area="Praxis/Projekt" data-lp="5" data-semester="3" data-prerequisites="EV: B23 Software-Engineering 1" data-prerequisite-status="recommended" aria-pressed="false"><span class="module-code">B35</span><span class="module-title">Projektmanagement</span><span class="module-meta"><span>5 LP</span><span class="requirement-key requirement-recommended">EV</span></span></button>
+            </div>
+          </section>
+
+          <section class="semester-row" aria-labelledby="semester-2">
+            <h4 class="semester-label" id="semester-2">2. Sem.</h4>
+            <div class="semester-modules">
+              <button type="button" class="module-tile area-computer" data-code="B21" data-title="Programmierung 2" data-area="Informatik" data-lp="5" data-semester="2" data-prerequisites="EV: B11 Programmierung 1; B13 Grundlegende Konzepte der Informatik" data-prerequisite-status="recommended" aria-pressed="false"><span class="module-code">B21</span><span class="module-title">Programmierung 2</span><span class="module-meta"><span>5 LP</span><span class="requirement-key requirement-recommended">EV</span></span></button>
+              <button type="button" class="module-tile area-computer" data-code="B22" data-title="Mathematik 2" data-area="Informatik" data-lp="6" data-semester="2" data-prerequisites="EV: B15 Mathematik 1" data-prerequisite-status="recommended" aria-pressed="false"><span class="module-code">B22</span><span class="module-title">Mathematik 2</span><span class="module-meta"><span>6 LP</span><span class="requirement-key requirement-recommended">EV</span></span></button>
+              <button type="button" class="module-tile area-computer" data-code="B23" data-title="Software-Engineering 1" data-area="Informatik" data-lp="5" data-semester="2" data-prerequisites="EV: B11 Programmierung 1; B13 Grundlegende Konzepte der Informatik" data-prerequisite-status="recommended" aria-pressed="false"><span class="module-code">B23</span><span class="module-title">Software-Engineering 1</span><span class="module-meta"><span>5 LP</span><span class="requirement-key requirement-recommended">EV</span></span></button>
+              <button type="button" class="module-tile area-computer" data-code="B24" data-title="Webtechnologien" data-area="Informatik" data-lp="5" data-semester="2" data-prerequisites="EV: B11 Programmierung 1" data-prerequisite-status="recommended" aria-pressed="false"><span class="module-code">B24</span><span class="module-title">Webtechnologien</span><span class="module-meta"><span>5 LP</span><span class="requirement-key requirement-recommended">EV</span></span></button>
+              <button type="button" class="module-tile area-business" data-code="B25" data-title="BWL 2: Rechnungswesen" data-area="Wirtschaft/BWL" data-lp="5" data-semester="2" data-prerequisites="EV: B14 BWL 1: Grundlagen der BWL" data-prerequisite-status="recommended" aria-pressed="false"><span class="module-code">B25</span><span class="module-title">BWL 2: Rechnungswesen</span><span class="module-meta"><span>5 LP</span><span class="requirement-key requirement-recommended">EV</span></span></button>
+              <button type="button" class="module-tile area-awe" data-code="B26" data-title="1. Fremdsprache 2" data-area="AWE/Sprachen" data-lp="4" data-semester="2" data-prerequisites="EV: B16 1. Fremdsprache 1" data-prerequisite-status="recommended" aria-pressed="false"><span class="module-code">B26</span><span class="module-title">1. Fremdsprache 2</span><span class="module-meta"><span>4 LP</span><span class="requirement-key requirement-recommended">EV</span></span></button>
+            </div>
+          </section>
+
+          <section class="semester-row" aria-labelledby="semester-1">
+            <h4 class="semester-label" id="semester-1">1. Sem.</h4>
+            <div class="semester-modules">
+              <button type="button" class="module-tile area-computer" data-code="B11" data-title="Programmierung 1" data-area="Informatik" data-lp="6" data-semester="1" data-prerequisites="Keine ausgewiesenen Voraussetzungen." data-prerequisite-status="none" aria-pressed="false"><span class="module-code">B11</span><span class="module-title">Programmierung 1</span><span class="module-meta"><span>6 LP</span><span class="requirement-key requirement-none">Frei</span></span></button>
+              <button type="button" class="module-tile area-computer" data-code="B12" data-title="Rechnerarchitektur/Betriebssysteme" data-area="Informatik" data-lp="5" data-semester="1" data-prerequisites="Keine ausgewiesenen Voraussetzungen." data-prerequisite-status="none" aria-pressed="false"><span class="module-code">B12</span><span class="module-title">Rechnerarchitektur/Betriebssysteme</span><span class="module-meta"><span>5 LP</span><span class="requirement-key requirement-none">Frei</span></span></button>
+              <button type="button" class="module-tile area-computer" data-code="B13" data-title="Grundlegende Konzepte der Informatik" data-area="Informatik" data-lp="5" data-semester="1" data-prerequisites="Keine ausgewiesenen Voraussetzungen." data-prerequisite-status="none" aria-pressed="false"><span class="module-code">B13</span><span class="module-title">Grundlegende Konzepte der Informatik</span><span class="module-meta"><span>5 LP</span><span class="requirement-key requirement-none">Frei</span></span></button>
+              <button type="button" class="module-tile area-business" data-code="B14" data-title="BWL 1: Grundlagen der BWL" data-area="Wirtschaft/BWL" data-lp="5" data-semester="1" data-prerequisites="Keine ausgewiesenen Voraussetzungen." data-prerequisite-status="none" aria-pressed="false"><span class="module-code">B14</span><span class="module-title">BWL 1: Grundlagen der BWL</span><span class="module-meta"><span>5 LP</span><span class="requirement-key requirement-none">Frei</span></span></button>
+              <button type="button" class="module-tile area-computer" data-code="B15" data-title="Mathematik 1" data-area="Informatik" data-lp="5" data-semester="1" data-prerequisites="Keine ausgewiesenen Voraussetzungen." data-prerequisite-status="none" aria-pressed="false"><span class="module-code">B15</span><span class="module-title">Mathematik 1</span><span class="module-meta"><span>5 LP</span><span class="requirement-key requirement-none">Frei</span></span></button>
+              <button type="button" class="module-tile area-awe" data-code="B16" data-title="1. Fremdsprache 1" data-area="AWE/Sprachen" data-lp="4" data-semester="1" data-prerequisites="Keine ausgewiesenen Voraussetzungen." data-prerequisite-status="none" aria-pressed="false"><span class="module-code">B16</span><span class="module-title">1. Fremdsprache 1</span><span class="module-meta"><span>4 LP</span><span class="requirement-key requirement-none">Frei</span></span></button>
+            </div>
+          </section>
+        </div>
+
+        <section class="card module-details" id="module-details" aria-live="polite" aria-atomic="true" aria-labelledby="module-details-heading">
+          <div class="module-details-heading">
+            <p class="section-kicker">Modul im Fokus</p>
+            <h3 id="module-details-heading"><span id="detail-code">B34</span> <span id="detail-title">Softwareentwicklungsprojekt</span></h3>
+          </div>
+          <dl class="module-details-list">
+            <div><dt>Fachsemester</dt><dd id="detail-semester">3. Semester</dd></div>
+            <div><dt>Bereich</dt><dd id="detail-area">Praxis/Projekt</dd></div>
+            <div><dt>Leistungspunkte</dt><dd id="detail-lp">10 LP</dd></div>
+            <div class="detail-prerequisites"><dt>Voraussetzungen</dt><dd id="detail-prerequisites">NV: B11 Programmierung 1; EV: B21 Programmierung 2 und B24 Webtechnologien</dd></div>
+          </dl>
+        </section>
       </div>
     </section>
 
