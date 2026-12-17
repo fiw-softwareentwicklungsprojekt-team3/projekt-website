@@ -235,11 +235,207 @@
       <div class="container">
         <div class="section-header" data-reveal>
           <p class="section-kicker">Einblicke in die Anwendung</p>
-          <h2>Einblicke</h2>
-          <p class="section-subtitle">Dieser Bereich wird in US-69, US-70 und US-71 mit den interaktiven Demos befüllt.</p>
+          <h2>Ansichten des HTW Studyplanners</h2>
+          <p class="section-subtitle">
+            Klicke durch die zentralen Bereiche der Web-Anwendung – von der Modulsuche über die Semesterplanung bis zur
+            Lehrenden-Statistik.
+          </p>
         </div>
-        <div class="card placeholder-card" data-reveal>
-          <p>Platzhalter für Sektion „Einblicke“ (US-69 bis US-71).</p>
+
+        <div class="showcase-shell card" data-reveal>
+          <div class="showcase-tablist" role="tablist" aria-label="Ansichten der Anwendung">
+            <button
+              type="button"
+              class="showcase-tab is-active"
+              role="tab"
+              id="tab-katalog"
+              aria-selected="true"
+              aria-controls="panel-katalog"
+              tabindex="0"
+            >
+              Modulkatalog
+            </button>
+            <button
+              type="button"
+              class="showcase-tab"
+              role="tab"
+              id="tab-plan"
+              aria-selected="false"
+              aria-controls="panel-plan"
+              tabindex="-1"
+            >
+              Mein Studienplan
+            </button>
+            <button
+              type="button"
+              class="showcase-tab"
+              role="tab"
+              id="tab-fortschritt"
+              aria-selected="false"
+              aria-controls="panel-fortschritt"
+              tabindex="-1"
+            >
+              Meine Leistungen
+            </button>
+            <button
+              type="button"
+              class="showcase-tab"
+              role="tab"
+              id="tab-statistik"
+              aria-selected="false"
+              aria-controls="panel-statistik"
+              tabindex="-1"
+            >
+              Lehrenden-Dashboard
+            </button>
+          </div>
+
+          <!-- Panel 1: Modulkatalog (US-69, orientiert an modules.component.ts) -->
+          <div class="showcase-panel is-active" id="panel-katalog" role="tabpanel" aria-labelledby="tab-katalog">
+            <div class="showcase-grid showcase-grid--wide">
+              <div class="showcase-info">
+                <span class="status-pill status-pill--green">Ansicht 1 · /modules</span>
+                <h3>Modulkatalog als Tabelle mit Detail-Panel</h3>
+                <p>
+                  Drei kombinierbare Dropdown-Filter (<em>Fachsemester</em>, <em>Modulart</em>, <em>Turnus</em>) und
+                  eine übersichtliche Tabellenansicht. Ein Klick auf eine Modulzeile öffnet direkt darunter die
+                  Detailansicht.
+                </p>
+                <ul class="mini-callouts">
+                  <li>Filter nach Fachsemester, Pflicht (<code>P</code>) / Wahlpflicht (<code>WP</code>) &amp; Turnus</li>
+                  <li>8er-Metadaten-Grid (Semester, Art, Bereich, LP, SWS V/Ü, Turnus, Niveaustufe, Bewertung)</li>
+                  <li>StuPO-Voraussetzungen getrennt nach <code>NOTWENDIG</code> und <code>EMPFOHLEN</code></li>
+                </ul>
+                <p class="screenshot-note">
+                  <strong>Interaktive Demo-Vorschau:</strong> Filtere die Tabelle und klicke eine Modulzeile an –
+                  aufgebaut nach unserer Angular-Komponente <code>modules.component.ts</code>.
+                </p>
+              </div>
+
+              <div class="mockup-frame real-app-frame">
+                <div class="real-page-header">
+                  <div>
+                    <h4>Modulkatalog</h4>
+                    <p class="real-subtitle">
+                      Übersicht aller Module des Studiengangs mit Filterung und StuPO-Voraussetzungen
+                    </p>
+                  </div>
+                  <span
+                    class="status-pill status-pill--blue"
+                    id="demo-catalog-count"
+                    aria-live="polite"
+                    aria-atomic="true"
+                  >12 von 12 Modulen</span>
+                </div>
+
+                <div class="real-filter-bar" role="region" aria-label="Modulfilter">
+                  <div class="real-field">
+                    <label for="demo-cat-semester">Fachsemester</label>
+                    <select id="demo-cat-semester" class="demo-select">
+                      <option value="">Alle Fachsemester</option>
+                      <option value="1">1. Fachsemester</option>
+                      <option value="2">2. Fachsemester</option>
+                      <option value="3">3. Fachsemester</option>
+                      <option value="4">4. Fachsemester</option>
+                      <option value="5">5. Fachsemester</option>
+                      <option value="6">6. Fachsemester</option>
+                    </select>
+                  </div>
+                  <div class="real-field">
+                    <label for="demo-cat-type">Modulart</label>
+                    <select id="demo-cat-type" class="demo-select">
+                      <option value="">Alle Arten</option>
+                      <option value="P">Pflicht (P)</option>
+                      <option value="WP">Wahlpflicht (WP)</option>
+                    </select>
+                  </div>
+                  <div class="real-field">
+                    <label for="demo-cat-term">Turnus</label>
+                    <select id="demo-cat-term" class="demo-select">
+                      <option value="">Alle Semester</option>
+                      <option value="WS">Wintersemester (WS)</option>
+                      <option value="SS">Sommersemester (SS)</option>
+                    </select>
+                  </div>
+                  <button type="button" class="real-reset-btn" id="demo-cat-reset" disabled>
+                    Filter zurücksetzen
+                  </button>
+                </div>
+
+                <p class="real-empty-hint" id="demo-catalog-empty" role="status" hidden>
+                  Keine Module für die gewählten Filter gefunden.
+                </p>
+
+                <div class="real-table-wrap" id="demo-catalog-table-wrap">
+                  <table class="real-mod-table">
+                    <thead>
+                      <tr>
+                        <th>Code</th>
+                        <th>Name</th>
+                        <th class="col-center">Sem.</th>
+                        <th>Art</th>
+                        <th>LP</th>
+                        <th>SWS</th>
+                        <th>Turnus</th>
+                      </tr>
+                    </thead>
+                    <tbody id="demo-catalog-table-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 2: Mein Studienplan (Platzhalter für US-70) -->
+          <div class="showcase-panel" id="panel-plan" role="tabpanel" aria-labelledby="tab-plan" hidden>
+            <div class="showcase-grid showcase-grid--wide">
+              <div class="showcase-info">
+                <span class="status-pill status-pill--blue">Ansicht 2 · /plan</span>
+                <h3>Mein Studienplan</h3>
+                <p>
+                  Semesterweise Studienplanung mit LP- und SWS-Summen sowie automatischer StuPO-Prüfung auf
+                  Voraussetzungen, Turnus und Überlast.
+                </p>
+              </div>
+              <div class="mockup-frame showcase-placeholder">
+                <p>Interaktive Studienplan-Demo mit Semesterspalten und StuPO-Regelprüfung folgt in US-70.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 3: Meine Leistungen (Platzhalter für US-70) -->
+          <div class="showcase-panel" id="panel-fortschritt" role="tabpanel" aria-labelledby="tab-fortschritt" hidden>
+            <div class="showcase-grid showcase-grid--wide">
+              <div class="showcase-info">
+                <span class="status-pill status-pill--green">Ansicht 3 · /results</span>
+                <h3>Meine Leistungen</h3>
+                <p>
+                  Persönliche Leistungs- und Notenübersicht mit Status, Versuchszähler, anerkannter Anrechnung und
+                  aktuellem Notenschnitt.
+                </p>
+              </div>
+              <div class="mockup-frame showcase-placeholder">
+                <p>Interaktive Leistungs- und Notenübersicht folgt in US-70.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel 4: Lehrenden-Dashboard (Platzhalter für US-71) -->
+          <div class="showcase-panel" id="panel-statistik" role="tabpanel" aria-labelledby="tab-statistik" hidden>
+            <div class="showcase-grid showcase-grid--wide">
+              <div class="showcase-info">
+                <span class="status-pill status-pill--blue">Ansicht 4 · /statistics</span>
+                <h3>Lehrenden-Dashboard</h3>
+                <p>
+                  Aggregierte, streng anonymisierte Auswertungen zu Kohortenfortschritt und Modulnachfrage für
+                  Professor:innen.
+                </p>
+              </div>
+              <div class="mockup-frame showcase-placeholder">
+                <p>Anonymisierte Kohorten- und Nachfragestatistiken für Lehrende folgen in US-71.</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
