@@ -1032,3 +1032,25 @@ a {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ===== US-72: Abschluss-Leiste mit Repository-Links ===== */
+.repo-leiste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.repo-leiste-text {
+  margin: 0;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.repo-leiste-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
