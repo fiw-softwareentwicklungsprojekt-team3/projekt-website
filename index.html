@@ -249,11 +249,169 @@
       <div class="container">
         <div class="section-header" data-reveal>
           <p class="section-kicker">Technik &amp; Qualität</p>
-          <h2>Architektur</h2>
-          <p class="section-subtitle">Dieser Bereich wird in US-72 mit Architekturdiagramm, Kennzahlen und Tech-Stack befüllt.</p>
+          <h2>Systemarchitektur und Tech-Stack</h2>
+          <p class="section-subtitle">Der Studyplanner besteht aus drei Schichten: Angular-Frontend, Spring-Boot-REST-API und PostgreSQL-Datenbank.</p>
         </div>
-        <div class="card placeholder-card" data-reveal>
-          <p>Platzhalter für Sektion „Architektur“ (US-72).</p>
+        <!-- Architekturdiagramm als Inline-SVG, abgeleitet aus docs/architektur.mmd (Backend-Repository).
+             Bei größeren Änderungen an Architektur oder Tech-Stack Diagramm und Kennzahlen mitpflegen. -->
+        <figure class="arch-diagram" data-reveal>
+          <div class="arch-scroll" role="region" aria-label="Architekturdiagramm, waagerecht scrollbar" tabindex="0">
+            <svg class="arch-svg" viewBox="0 0 1235 420" role="img" aria-labelledby="arch-titel arch-beschreibung" xmlns="http://www.w3.org/2000/svg">
+              <title id="arch-titel">Systemarchitektur des Studyplanners</title>
+              <desc id="arch-beschreibung">Von links nach rechts: Studierende und Lehrende nutzen das Angular-Frontend. Das Frontend spricht per HTTP/JSON mit der REST-API im Spring-Boot-Backend. Die REST-API ruft die Service-Schicht auf (Semesterlogik, Planprüfung, Fortschritt, anonymisierte Statistik). Die Services greifen über das Repository mit Spring Data JPA auf die PostgreSQL-Datenbank zu.</desc>
+
+              <defs>
+                <marker id="arch-pfeil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path class="arch-pfeilspitze" d="M0 0 L10 5 L0 10 z" />
+                </marker>
+              </defs>
+
+              <!-- Gruppen -->
+              <rect class="arch-gruppe" x="270" y="70" width="170" height="280" rx="12" />
+              <text class="arch-text-gruppe" x="355" y="98" text-anchor="middle">Frontend</text>
+              <rect class="arch-gruppe" x="520" y="30" width="525" height="360" rx="12" />
+              <text class="arch-text-gruppe" x="535" y="58">Backend (Spring Boot)</text>
+              <rect class="arch-gruppe" x="690" y="75" width="180" height="270" rx="12" />
+              <text class="arch-text-gruppe" x="780" y="100" text-anchor="middle">Service-Schicht</text>
+
+              <!-- Verbindungen (zuerst zeichnen, damit die Knoten darüber liegen) -->
+              <line class="arch-linie" x1="210" y1="148" x2="285" y2="196" marker-end="url(#arch-pfeil)" />
+              <line class="arch-linie" x1="210" y1="272" x2="285" y2="224" marker-end="url(#arch-pfeil)" />
+              <line class="arch-linie" x1="425" y1="210" x2="535" y2="210" marker-end="url(#arch-pfeil)" />
+              <text class="arch-text-klein" x="480" y="200">HTTP/JSON</text>
+              <line class="arch-linie" x1="655" y1="210" x2="705" y2="136" marker-end="url(#arch-pfeil)" />
+              <line class="arch-linie" x1="655" y1="210" x2="705" y2="192" marker-end="url(#arch-pfeil)" />
+              <line class="arch-linie" x1="655" y1="210" x2="705" y2="248" marker-end="url(#arch-pfeil)" />
+              <line class="arch-linie" x1="655" y1="210" x2="705" y2="304" marker-end="url(#arch-pfeil)" />
+              <line class="arch-linie" x1="855" y1="136" x2="905" y2="196" marker-end="url(#arch-pfeil)" />
+              <line class="arch-linie" x1="855" y1="192" x2="905" y2="205" marker-end="url(#arch-pfeil)" />
+              <line class="arch-linie" x1="855" y1="248" x2="905" y2="215" marker-end="url(#arch-pfeil)" />
+              <line class="arch-linie" x1="855" y1="304" x2="905" y2="224" marker-end="url(#arch-pfeil)" />
+              <line class="arch-linie" x1="1035" y1="210" x2="1085" y2="210" marker-end="url(#arch-pfeil)" />
+
+              <!-- Rollen -->
+              <rect class="arch-knoten arch-knoten-rolle" x="10" y="120" width="200" height="56" rx="8" />
+              <text class="arch-text" x="110" y="146">Studierende</text>
+              <text class="arch-text-klein" x="110" y="163">eigener Plan, Fortschritt</text>
+              <rect class="arch-knoten arch-knoten-rolle" x="10" y="244" width="200" height="56" rx="8" />
+              <text class="arch-text" x="110" y="270">Lehrende</text>
+              <text class="arch-text-klein" x="110" y="287">nur anonymisierte Statistik</text>
+
+              <!-- Frontend -->
+              <rect class="arch-knoten arch-knoten-frontend" x="285" y="182" width="140" height="56" rx="8" />
+              <text class="arch-text" x="355" y="215">Angular</text>
+
+              <!-- Backend: REST-API, Services, Repository -->
+              <rect class="arch-knoten arch-knoten-backend" x="535" y="182" width="120" height="56" rx="8" />
+              <text class="arch-text" x="595" y="208">REST-API</text>
+              <text class="arch-text-klein" x="595" y="225">(Controller)</text>
+
+              <rect class="arch-knoten arch-knoten-backend" x="705" y="112" width="150" height="48" rx="8" />
+              <text class="arch-text" x="780" y="141">Semesterlogik</text>
+              <rect class="arch-knoten arch-knoten-backend" x="705" y="168" width="150" height="48" rx="8" />
+              <text class="arch-text" x="780" y="188">Planprüfung</text>
+              <text class="arch-text-klein" x="780" y="205">(Voraussetzungen)</text>
+              <rect class="arch-knoten arch-knoten-backend" x="705" y="224" width="150" height="48" rx="8" />
+              <text class="arch-text" x="780" y="253">Fortschritt</text>
+              <rect class="arch-knoten arch-knoten-backend" x="705" y="280" width="150" height="48" rx="8" />
+              <text class="arch-text" x="780" y="300">Statistik</text>
+              <text class="arch-text-klein" x="780" y="317">(anonymisiert)</text>
+
+              <rect class="arch-knoten arch-knoten-backend" x="905" y="182" width="130" height="56" rx="8" />
+              <text class="arch-text" x="970" y="208">Repository</text>
+              <text class="arch-text-klein" x="970" y="225">(Spring Data JPA)</text>
+
+              <!-- Datenbank -->
+              <rect class="arch-knoten arch-knoten-db" x="1085" y="182" width="130" height="56" rx="8" />
+              <text class="arch-text" x="1150" y="208">PostgreSQL</text>
+              <text class="arch-text-klein" x="1150" y="225">Datenbank</text>
+            </svg>
+          </div>
+          <figcaption>Aufbau des Studyplanners: Anfragen laufen vom Browser über das Frontend und die REST-API mit ihren Services bis zur Datenbank.</figcaption>
+        </figure>
+
+        <!-- Kennzahlen: Stand 17.12.2026.
+             Tabellen: CREATE TABLE in den Flyway-Migrationen V1 bis V4 (Backend, src/main/resources/db/migration).
+             Coverage: JaCoCo-Regel in der pom.xml des Backends (INSTRUCTION, mindestens 0,70).
+             Swagger: springdoc, erreichbar unter /swagger-ui.html. CI: Workflows in den drei Repositories. -->
+        <h3 class="block-titel" id="kennzahlen-titel">Qualität in Zahlen</h3>
+        <ul class="kpi-grid" role="list" aria-labelledby="kennzahlen-titel" data-reveal>
+          <li class="card kpi-card">
+            <p class="kpi-value">10</p>
+            <p class="kpi-label">Datenbank-Tabellen</p>
+            <p class="kpi-text">Das Schema wird mit Flyway-Migrationen versioniert.</p>
+          </li>
+          <li class="card kpi-card">
+            <p class="kpi-value">≥ 70 %</p>
+            <p class="kpi-label">JaCoCo-Coverage</p>
+            <p class="kpi-text">Der Backend-Build schlägt fehl, wenn die Testabdeckung unter 70 % fällt.</p>
+          </li>
+          <li class="card kpi-card">
+            <p class="kpi-value">OpenAPI</p>
+            <p class="kpi-label">Swagger-UI</p>
+            <p class="kpi-text">Die REST-API ist automatisch dokumentiert und direkt ausprobierbar.</p>
+          </li>
+          <li class="card kpi-card">
+            <p class="kpi-value">CI</p>
+            <p class="kpi-label">GitHub Actions</p>
+            <p class="kpi-text">Build und Tests laufen bei jedem Push und Pull Request.</p>
+          </li>
+        </ul>
+
+        <!-- Tech-Stack: Stand 17.12.2026.
+             Frontend: package.json (projekt-frontend). Backend, Datenbank und Qualität: pom.xml (projekt-backend).
+             Bei größeren Änderungen am Stack diese Karten und das Architekturdiagramm mitpflegen. -->
+        <h3 class="block-titel" id="techstack-titel">Eingesetzte Technologien</h3>
+        <ul class="stack-grid" role="list" aria-labelledby="techstack-titel" data-reveal>
+          <li class="card stack-card">
+            <h4 class="stack-titel">Frontend</h4>
+            <ul class="stack-liste">
+              <li>Angular 21</li>
+              <li>Angular Material und CDK</li>
+              <li>TypeScript 5.9</li>
+              <li>RxJS 7.8</li>
+              <li>Vitest für Unit-Tests</li>
+            </ul>
+          </li>
+          <li class="card stack-card">
+            <h4 class="stack-titel">Backend</h4>
+            <ul class="stack-liste">
+              <li>Java 21</li>
+              <li>Spring Boot 3.3</li>
+              <li>Spring Security mit JWT</li>
+              <li>Spring Data JPA</li>
+              <li>springdoc OpenAPI (Swagger-UI)</li>
+            </ul>
+          </li>
+          <li class="card stack-card">
+            <h4 class="stack-titel">Datenbank &amp; Qualität</h4>
+            <ul class="stack-liste">
+              <li>PostgreSQL</li>
+              <li>Flyway-Migrationen</li>
+              <li>JUnit 5 und Testcontainers</li>
+              <li>JaCoCo-Coverage</li>
+              <li>Docker und Docker Compose</li>
+            </ul>
+          </li>
+          <li class="card stack-card">
+            <h4 class="stack-titel">Team &amp; Prozess</h4>
+            <ul class="stack-liste">
+              <li>Scrum mit Sprints</li>
+              <li>GitHub Projects (Sprint Board)</li>
+              <li>GitHub Issues pro User Story</li>
+              <li>Pull Requests mit Code-Review</li>
+              <li>GitHub Actions</li>
+            </ul>
+          </li>
+        </ul>
+
+        <!-- Abschluss-Leiste: externe Links öffnen in neuem Tab, rel schützt vor Zugriff auf das Ursprungsfenster -->
+        <div class="card repo-leiste" id="repo-leiste" role="group" aria-label="Quellcode auf GitHub" data-reveal>
+          <p class="repo-leiste-text">Quellcode auf GitHub</p>
+          <div class="repo-leiste-links">
+            <a class="btn btn-secondary" href="https://github.com/fiw-softwareentwicklungsprojekt-team3/projekt-frontend" target="_blank" rel="noopener noreferrer">Frontend-Repository<span class="sr-only"> (öffnet in neuem Tab)</span></a>
+            <a class="btn btn-secondary" href="https://github.com/fiw-softwareentwicklungsprojekt-team3/projekt-backend" target="_blank" rel="noopener noreferrer">Backend-Repository<span class="sr-only"> (öffnet in neuem Tab)</span></a>
+          </div>
         </div>
       </div>
     </section>
