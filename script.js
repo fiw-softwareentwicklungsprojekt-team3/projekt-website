@@ -40,7 +40,60 @@
     });
   }
 
-  // 2. Aktive Navigations-Hervorhebung (Scroll-Spy) & Scroll-Reveal
+  // 2. Interaktive Modulübersicht der FIW-StuPO 2024
+  const moduleButtons = Array.from(document.querySelectorAll('.module-tile'));
+  const moduleDetails = document.getElementById('module-details');
+
+  if (moduleButtons.length > 0 && moduleDetails) {
+    const detailCode = document.getElementById('detail-code');
+    const detailTitle = document.getElementById('detail-title');
+    const detailSemester = document.getElementById('detail-semester');
+    const detailArea = document.getElementById('detail-area');
+    const detailLp = document.getElementById('detail-lp');
+    const detailPrerequisites = document.getElementById('detail-prerequisites');
+    const detailFields = [
+      detailCode,
+      detailTitle,
+      detailSemester,
+      detailArea,
+      detailLp,
+      detailPrerequisites
+    ];
+
+    if (detailFields.some((field) => !field)) {
+      console.error('Die Modulübersicht benötigt alle Detailfelder in index.html.');
+    } else {
+      function selectModule(button) {
+        moduleButtons.forEach((moduleButton) => {
+          moduleButton.setAttribute('aria-pressed', String(moduleButton === button));
+        });
+
+        detailCode.textContent = button.dataset.code;
+        detailTitle.textContent = button.dataset.title;
+        detailSemester.textContent = `${button.dataset.semester}. Semester`;
+        detailArea.textContent = button.dataset.area;
+        detailLp.textContent = `${button.dataset.lp} LP`;
+        detailPrerequisites.textContent = button.dataset.prerequisites;
+        moduleDetails.dataset.prerequisiteStatus = button.dataset.prerequisiteStatus;
+      }
+
+      moduleButtons.forEach((button) => {
+        button.addEventListener('click', () => selectModule(button));
+      });
+
+      const preselectedModule = moduleButtons.find(
+        (button) => button.getAttribute('aria-pressed') === 'true'
+      );
+
+      if (preselectedModule) {
+        selectModule(preselectedModule);
+      } else {
+        console.error('In der Modulübersicht muss ein Beispielmodul vorausgewählt sein.');
+      }
+    }
+  }
+
+  // 3. Aktive Navigations-Hervorhebung (Scroll-Spy) & Scroll-Reveal
   const navLinks = Array.from(document.querySelectorAll('.nav-link[href^="#"]'));
   const sections = navLinks
     .map((link) => document.querySelector(link.getAttribute('href')))
