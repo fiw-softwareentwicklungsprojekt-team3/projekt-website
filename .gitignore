@@ -1,0 +1,15 @@
+# Betriebssystem & Dateimanager
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editoren & IDEs
+.idea/
+.vscode/
+
+# Temporäre Dateien & Logs
+*.log
+*.tmp
+
+# Lokale Figma-Metadaten
+/.figma/
