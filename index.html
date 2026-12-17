@@ -220,12 +220,81 @@
     <section class="section" id="funktionen">
       <div class="container">
         <div class="section-header" data-reveal>
-          <p class="section-kicker">Zwei Rollen – ein System</p>
-          <h2>Funktionen</h2>
-          <p class="section-subtitle">Dieser Bereich wird in US-68 mit der Übersicht für Studierende und Lehrende befüllt.</p>
+          <p class="section-kicker">Passend zur jeweiligen Aufgabe</p>
+          <h2>Funktionen für Studierende und Lehrende</h2>
+          <p class="section-subtitle">Zwei klar getrennte Rollen: Studierende organisieren ihren eigenen Studienverlauf, Lehrende erhalten geschützten Zugriff auf anonymisierte Auswertungen.</p>
         </div>
-        <div class="card placeholder-card" data-reveal>
-          <p>Platzhalter für Sektion „Funktionen“ (US-68).</p>
+
+        <div class="role-grid" data-reveal>
+          <article class="card role-card role-card-student">
+            <div class="role-card-topline">
+              <span class="role-badge">STUDIERENDE</span>
+              <span class="role-icon role-icon-student" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" focusable="false">
+                  <path fill="currentColor" d="M12 3 1.5 8.25 12 13.5l8.25-4.125V15h1.5V8.25L12 3Zm-6.75 8.4v4.35c0 1.95 3.02 3.75 6.75 3.75s6.75-1.8 6.75-3.75V11.4L12 14.78 5.25 11.4Z"/>
+                </svg>
+              </span>
+            </div>
+            <p class="role-domain">Registrierung mit <code>@student.htw-berlin.de</code></p>
+            <h3>Das eigene Studium planen</h3>
+            <ul class="role-feature-list">
+              <li><strong>Modulkatalog:</strong> StuPO-Module, Fachsemester, Leistungspunkte und Moduldetails ansehen.</li>
+              <li><strong>Semesterplan:</strong> Module planen und die Prüfung notwendiger Voraussetzungen (NV), empfohlener Voraussetzungen (EV), Turnus und LP nachvollziehen.</li>
+              <li><strong>Besondere Regeln:</strong> Das Fachpraktikum (B43) setzt mindestens 60 LP voraus. Für die Bachelorarbeit (B66) gelten 151 LP sowie die bestandenen Module der Semester 1–3; bei 141–150 LP ist eine Zulassung durch den Prüfungsausschuss erforderlich (RStPO).</li>
+              <li><strong>Leistungen:</strong> Prüfungsleistungen und Noten im eigenen Konto erfassen und den Studienfortschritt verfolgen.</li>
+            </ul>
+            <p class="role-endpoints">Beispiele: <code>GET /api/modules</code> · <code>GET /api/plan</code> · <code>GET /api/results</code></p>
+          </article>
+
+          <article class="card role-card role-card-professor">
+            <div class="role-card-topline">
+              <span class="role-badge">PROFESSOR_IN</span>
+              <span class="role-icon role-icon-professor" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" focusable="false">
+                  <path fill="currentColor" d="M4 3h16a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm1 3v2h5V6H5Zm0 5v2h3v-2H5Zm5 0v2h3v-2h-3Zm5 0v2h4v-2h-4Zm-5 5v2h3v-2h-3Zm5 0v2h4v-2h-4ZM5 16v2h3v-2H5Zm11-10v2h3V6h-3Z"/>
+                </svg>
+              </span>
+            </div>
+            <p class="role-domain">Registrierung mit <code>@htw-berlin.de</code> und Einladungscode</p>
+            <h3>Kohorten und Module auswerten</h3>
+            <ul class="role-feature-list">
+              <li><strong>Geschützter Zugang:</strong> Ein Lehrendenkonto wird nur über die Registrierung mit gültigem Einladungscode angelegt; die Rolle lautet <code>PROFESSOR_IN</code>.</li>
+              <li><strong>Anonymisierte Statistiken:</strong> Das Dashboard zeigt aggregierte Kohorten- und Modulauswertungen, zum Beispiel Belegungszahlen und Notenmittelwerte.</li>
+              <li><strong>Datenschutz:</strong> Auswertungen werden nur für Kohorten ab fünf Personen bereitgestellt. Einzelnoten und personenbezogene Studienpläne sind für Lehrende nicht einsehbar.</li>
+            </ul>
+            <p class="role-endpoints">Geschützte Registrierung: <code>POST /api/auth/register/professor</code><br>Auswertungen: <code>GET /api/statistics/cohorts</code> · <code>GET /api/statistics/modules</code></p>
+          </article>
+        </div>
+
+        <div class="feature-highlights" aria-label="Stärken des HTW Studyplanners" data-reveal>
+          <article class="card highlight-card">
+            <span class="highlight-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 3h16a1 1 0 0 1 1 1v16H3V4a1 1 0 0 1 1-1Zm2 3v2h4V6H6Zm0 5v2h4v-2H6Zm0 5v2h4v-2H6Zm7-10v2h5V6h-5Zm0 5v2h5v-2h-5Zm0 5v2h5v-2h-5Z"/></svg>
+            </span>
+            <h3>Alles im Blick</h3>
+            <p>Modulkatalog, eigener Plan und erfasste Leistungen an einem Ort.</p>
+          </article>
+          <article class="card highlight-card">
+            <span class="highlight-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path fill="currentColor" d="m9.2 16.2-4.1-4.1L3.7 13.5l5.5 5.5L21 7.2l-1.4-1.4-10.4 10.4Z"/></svg>
+            </span>
+            <h3>Regeln nachvollziehbar</h3>
+            <p>NV, EV, Turnus und Leistungspunkte machen Planungsbedingungen transparent.</p>
+          </article>
+          <article class="card highlight-card">
+            <span class="highlight-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2 4 5v6c0 5.25 3.42 9.91 8 11 4.58-1.09 8-5.75 8-11V5l-8-3Zm0 3.15 5 1.88V11c0 3.72-2.18 7.18-5 8.3-2.82-1.12-5-4.58-5-8.3V7.03l5-1.88Z"/></svg>
+            </span>
+            <h3>Rollen geschützt</h3>
+            <p>Getrennte Zugriffsrechte und Einladungscode schützen den Lehrendenbereich.</p>
+          </article>
+          <article class="card highlight-card">
+            <span class="highlight-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 3h2v16h16v2H3V3Zm4 11 4-4 3 3 6-7 1.5 1.3-7.4 8.7-3.1-3.1-2.6 2.6L7 14Z"/></svg>
+            </span>
+            <h3>Datenschutz inklusive</h3>
+            <p>Lehrende sehen aggregierte Kohortenstatistiken statt persönlicher Studiendaten.</p>
+          </article>
         </div>
       </div>
     </section>
