@@ -683,6 +683,390 @@
     initialSelectedCode: 'B34',
   });
 
+  // 4b. Interaktive Studienplan-Demo mit Live-Regelprüfung (US-70)
+  function mountStudyPlanDemo() {
+    const columnsContainer = document.getElementById('demo-plan-columns');
+    const totalLpEl = document.getElementById('demo-plan-total-lp');
+    const passedInfoEl = document.getElementById('demo-plan-passed-info');
+    const resetBtn = document.getElementById('demo-plan-reset');
+// steht sicher, dass alle Elemente vorhanden sind, bevor wir fortfahren
+    if (!columnsContainer || !totalLpEl || !resetBtn) return;
+  
+
+    const SEMESTERS = [
+      { id: 'WS 2027', art: 'WS', order: 1 },
+      { id: 'SS 2028', art: 'SS', order: 2 },
+    ];
+    const SEMESTER_ORDER = Object.fromEntries(SEMESTERS.map((s) => [s.id, s.order]));
+    const MAX_LP_PER_SEMESTER = 30;
+    const BASE_PASSED_CODES = ['B11', 'B13', 'B21', 'B24'];
+    const INITIAL_PLAN_ENTRIES = [
+      { code: 'B31', semester: 'WS 2027' },
+      { code: 'B32', semester: 'WS 2027' },
+      { code: 'B34', semester: 'WS 2027' },
+      { code: 'B41', semester: 'WS 2027' },
+      { code: 'B43', semester: 'SS 2028' },
+      { code: 'B65', semester: 'SS 2028' },
+      { code: 'B33', semester: 'SS 2028' },
+    ];
+// steht sicher, dass alle Module in INITIAL_PLAN_ENTRIES existieren
+    let entries = INITIAL_PLAN_ENTRIES.map((item) => ({ ...item }));
+    let passedCodes = new Set(BASE_PASSED_CODES);
+    let openAddSemester = null;
+    let confirmingDeleteCode = null;
+
+    function getPassedLp() {
+      let sum = 0;
+      passedCodes.forEach((code) => {
+        const mod = MODULE_MAP[code];
+        if (mod) sum += mod.lp;
+      });
+      return sum;
+    }
+
+    function allSem1To3Passed() {
+      return MODULES.filter((m) => m.semester <= 3).every((m) => passedCodes.has(m.code));
+    }
+// Prüft, ob eine Voraussetzung erfüllt ist, entweder durch bestandene Module oder geplante Module in früheren Semestern
+    function isModuleSatisfied(reqCode, targetSemester) {
+      if (passedCodes.has(reqCode)) return true;
+      const planned = entries.find((e) => e.code === reqCode);
+      if (!planned) return false;
+      return (SEMESTER_ORDER[planned.semester] || 0) < (SEMESTER_ORDER[targetSemester] || 0);
+    }
+// Diese Funktion überprüft die Einhaltung der StuPO-Voraussetzungen und Turnusregelungen für ein Modul im Studienplan.
+    function evaluateViolations(entry, semArt, passedLp) {
+      const mod = MODULE_MAP[entry.code];
+      if (!mod) return [];
+
+      const violations = [];
+
+      if (mod.term !== 'BEIDE' && mod.term !== semArt) {
+        violations.push({
+          severity: 'WARNUNG',
+          message: `Turnus-Abweichung: ${mod.code} wird regulär im ${mod.term} angeboten (nicht im ${semArt}).`,
+        });
+      }
+// Überprüft jede Voraussetzung des Moduls und fügt entsprechende Verstöße hinzu, falls sie nicht erfüllt sind.
+      mod.prerequisites.forEach((prereq) => {
+        if (prereq.kind === 'NOTWENDIG') {
+          if (prereq.moduleCode) {
+            if (!isModuleSatisfied(prereq.moduleCode, entry.semester)) {
+              violations.push({
+                severity: 'FEHLER',
+                message: `Notwendige Voraussetzung fehlt: ${prereq.moduleCode} – ${prereq.moduleName}`,
+              });
+            }
+          } else if (prereq.minLp != null) {
+            const effectiveMin = prereq.minLp - (prereq.toleranceLp || 0);
+            if (passedLp < effectiveMin) {
+              violations.push({
+                severity: 'FEHLER',
+                message: `${formatPrerequisite(prereq)} (aktuell ${passedLp} LP bestanden)`,
+              });
+            }
+          } else if (prereq.note && !allSem1To3Passed()) {
+            violations.push({
+              severity: 'FEHLER',
+              message: prereq.note,
+            });
+          }
+        } else if (prereq.kind === 'EMPFOHLEN') {
+          if (prereq.moduleCode && !passedCodes.has(prereq.moduleCode)) {
+            violations.push({
+              severity: 'HINWEIS',
+              message: `Empfohlene Voraussetzung nicht bestanden: ${prereq.moduleCode} – ${prereq.moduleName}`,
+            });
+          }
+        }
+      });
+// Spezielle Regelprüfung für das Modul B65: Alle Module der Semester 1–3 müssen bestanden sein.
+      if (mod.code === 'B65' && !allSem1To3Passed()) {
+        violations.push({
+          severity: 'FEHLER',
+          message: 'RStPO § 25 Abs. 1 Satz 4: Alle Module der Semester 1–3 müssen bestanden sein.',
+        });
+      }
+
+      return violations;
+    }
+
+    function buildEntryCard(entry, semMeta, passedLp) {
+      const mod = MODULE_MAP[entry.code];
+      if (!mod) return null;
+
+      const isPassed = passedCodes.has(entry.code);
+      const violations = evaluateViolations(entry, semMeta.art, passedLp);
+      const hasError = violations.some((v) => v.severity === 'FEHLER');
+
+      const cardClasses = ['plan-eintrag'];
+      if (isPassed) cardClasses.push('plan-eintrag--bestanden');
+      if (hasError) cardClasses.push('plan-eintrag--fehler');
+
+      const card = createEl('article', cardClasses.join(' '));
+
+      const kopf = createEl('div', 'plan-eintrag-kopf');
+      const kopfLinks = createEl('div', 'plan-eintrag-kopf-links');
+      kopfLinks.appendChild(createEl('strong', '', mod.code));
+      kopfLinks.appendChild(createEl('span', 'plan-eintrag-lp', `${mod.lp} LP`));
+      if (isPassed) {
+        kopfLinks.appendChild(createEl('span', 'plan-badge-bestanden', '✓ bestanden'));
+      }
+      kopf.appendChild(kopfLinks);
+
+      const fsBadge = createEl('span', 'plan-eintrag-fs', `FS ${mod.semester}`);
+      fsBadge.title = 'Empfohlenes Fachsemester laut StuPO';
+      kopf.appendChild(fsBadge);
+      card.appendChild(kopf);
+
+      card.appendChild(createEl('div', 'plan-eintrag-name', mod.name));
+      card.appendChild(
+        createEl(
+          'div',
+          'plan-eintrag-meta',
+          `${mod.type === 'P' ? 'Pflicht' : 'Wahlpflicht'} · ${mod.swsV + mod.swsU} SWS · Turnus ${mod.term}`
+        )
+      );
+
+      if (violations.length > 0) {
+        const list = createEl('ul', 'plan-verstoesse');
+        violations.forEach((v) => {
+          const li = createEl('li', `plan-verstoss plan-verstoss--${v.severity}`);
+          li.appendChild(createEl('span', 'plan-schwere', v.severity));
+          li.appendChild(document.createTextNode(v.message));
+          list.appendChild(li);
+        });
+        card.appendChild(list);
+      }
+
+      if (confirmingDeleteCode === entry.code) {
+        const confirmBox = createEl('div', 'plan-bestaetigung');
+        confirmBox.setAttribute('role', 'alertdialog');
+        confirmBox.setAttribute('aria-label', `Entfernen von ${entry.code} bestätigen`);
+        confirmBox.appendChild(createEl('span', '', `${entry.code} wirklich aus dem Plan entfernen?`));
+
+        const yesBtn = createEl('button', 'plan-btn plan-btn--danger-solid', 'Entfernen');
+        yesBtn.type = 'button';
+        yesBtn.addEventListener('click', () => {
+          entries = entries.filter((e) => e.code !== entry.code);
+          confirmingDeleteCode = null;
+          renderPlan();
+        });
+
+        const cancelBtn = createEl('button', 'plan-btn', 'Abbrechen');
+        cancelBtn.type = 'button';
+        cancelBtn.addEventListener('click', () => {
+          confirmingDeleteCode = null;
+          renderPlan();
+        });
+
+        confirmBox.append(yesBtn, cancelBtn);
+        card.appendChild(confirmBox);
+      } else {
+        const actions = createEl('div', 'plan-aktionen');
+
+        const moveSelect = createEl('select', 'demo-select plan-move-select');
+        moveSelect.setAttribute('aria-label', `${entry.code} in anderes Semester verschieben`);
+        const placeholderOpt = createEl('option', '', 'Verschieben nach…');
+        placeholderOpt.value = '';
+        moveSelect.appendChild(placeholderOpt);
+
+        SEMESTERS.filter((s) => s.id !== entry.semester).forEach((target) => {
+          const opt = createEl('option', '', target.id);
+          opt.value = target.id;
+          moveSelect.appendChild(opt);
+        });
+
+        moveSelect.addEventListener('change', () => {
+          const targetSem = moveSelect.value;
+          if (!targetSem) return;
+          entries = entries.map((e) => (e.code === entry.code ? { ...e, semester: targetSem } : e));
+          confirmingDeleteCode = null;
+          renderPlan();
+        });
+
+        const passBtn = createEl(
+          'button',
+          `plan-btn${isPassed ? ' plan-btn--passed-active' : ''}`,
+          isPassed ? 'Bestanden ✓' : 'Als bestanden'
+        );
+        passBtn.type = 'button';
+        passBtn.setAttribute('aria-pressed', String(isPassed));
+        passBtn.addEventListener('click', () => {
+          if (passedCodes.has(entry.code)) {
+            passedCodes.delete(entry.code);
+          } else {
+            passedCodes.add(entry.code);
+          }
+          renderPlan();
+        });
+
+        const deleteBtn = createEl('button', 'plan-btn plan-btn--danger', 'Entfernen');
+        deleteBtn.type = 'button';
+        deleteBtn.setAttribute('aria-label', `${entry.code} aus dem Plan entfernen`);
+        deleteBtn.addEventListener('click', () => {
+          confirmingDeleteCode = entry.code;
+          openAddSemester = null;
+          renderPlan();
+        });
+
+        actions.append(moveSelect, passBtn, deleteBtn);
+        card.appendChild(actions);
+      }
+
+      return card;
+    }
+
+    function buildAddForm(semMeta) {
+      const form = createEl('form', 'plan-add-form');
+      const selectId = `demo-plan-add-select-${semMeta.art.toLowerCase()}`;
+
+      const label = createEl('label', '', `Modul für ${semMeta.id} auswählen`);
+      label.setAttribute('for', selectId);
+
+      const select = createEl('select', 'demo-select');
+      select.id = selectId;
+      const defaultOpt = createEl('option', '', 'Modul wählen…');
+      defaultOpt.value = '';
+      select.appendChild(defaultOpt);
+
+      const plannedSet = new Set(entries.map((e) => e.code));
+      MODULES.forEach((mod) => {
+        const isPlanned = plannedSet.has(mod.code);
+        const isBasePassed = BASE_PASSED_CODES.includes(mod.code) && !isPlanned;
+        let suffix = '';
+        if (isPlanned) suffix = ' · schon im Plan';
+        else if (isBasePassed) suffix = ' · bereits bestanden';
+
+        const opt = createEl('option', '', `${mod.code} – ${mod.name} (${mod.lp} LP, ${mod.term})${suffix}`);
+        opt.value = mod.code;
+        if (isPlanned || isBasePassed) opt.disabled = true;
+        select.appendChild(opt);
+      });
+
+      const actions = createEl('div', 'plan-add-actions');
+      const submitBtn = createEl('button', 'plan-btn plan-btn--primary', 'Einplanen');
+      submitBtn.type = 'submit';
+      submitBtn.disabled = true;
+
+      select.addEventListener('change', () => {
+        submitBtn.disabled = !select.value;
+      });
+
+      const cancelBtn = createEl('button', 'plan-btn', 'Abbrechen');
+      cancelBtn.type = 'button';
+      cancelBtn.addEventListener('click', () => {
+        openAddSemester = null;
+        renderPlan();
+      });
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        if (!select.value) return;
+        entries.push({ code: select.value, semester: semMeta.id });
+        openAddSemester = null;
+        renderPlan();
+      });
+
+      actions.append(submitBtn, cancelBtn);
+      form.append(label, select, actions);
+      return form;
+    }
+
+    function renderPlan() {
+      const passedLp = getPassedLp();
+      const totalPlannedLp = entries.reduce((sum, e) => sum + (MODULE_MAP[e.code]?.lp || 0), 0);
+
+      totalLpEl.textContent = `Gesamt: ${totalPlannedLp} LP eingeplant (${passedLp} LP bestanden)`;
+      if (passedInfoEl) {
+        passedInfoEl.textContent = `Basis bestanden: ${BASE_PASSED_CODES.join(', ')} (${passedLp} LP)`;
+      }
+
+      columnsContainer.replaceChildren();
+
+      SEMESTERS.forEach((semMeta) => {
+        const semEntries = entries.filter((e) => e.semester === semMeta.id);
+        const semLp = semEntries.reduce((sum, e) => sum + (MODULE_MAP[e.code]?.lp || 0), 0);
+        const semSws = semEntries.reduce((sum, e) => {
+          const mod = MODULE_MAP[e.code];
+          return sum + (mod ? mod.swsV + mod.swsU : 0);
+        }, 0);
+        const isOverload = semLp > MAX_LP_PER_SEMESTER;
+
+        const colCard = createEl('article', `plan-semester-card${isOverload ? ' ueberlast' : ''}`);
+        colCard.setAttribute('aria-label', semMeta.id);
+
+        const header = createEl('div', 'plan-semester-header');
+        header.appendChild(createEl('h5', '', semMeta.id));
+
+        const summen = createEl('div', 'plan-summen');
+        const lpSpan = createEl('span', 'plan-summe plan-summe--lp');
+        lpSpan.appendChild(createEl('strong', '', String(semLp)));
+        lpSpan.appendChild(document.createTextNode(' LP'));
+
+        const swsSpan = createEl('span', 'plan-summe');
+        swsSpan.appendChild(createEl('strong', '', String(semSws)));
+        swsSpan.appendChild(document.createTextNode(' SWS'));
+
+        summen.append(lpSpan, swsSpan);
+        header.appendChild(summen);
+        colCard.appendChild(header);
+
+        if (isOverload) {
+          const warnBox = createEl('div', 'plan-warnung');
+          warnBox.setAttribute('role', 'status');
+          warnBox.appendChild(createEl('span', 'plan-warnung-icon', '⚠'));
+          warnBox.appendChild(
+            createEl(
+              'span',
+              '',
+              `Überlast: ${semLp} LP überschreiten die empfohlene Grenze von ${MAX_LP_PER_SEMESTER} LP pro Semester.`
+            )
+          );
+          colCard.appendChild(warnBox);
+        }
+
+        const list = createEl('div', 'plan-eintraege');
+        if (semEntries.length === 0) {
+          list.appendChild(createEl('p', 'plan-leer-hinweis', 'Keine Module in diesem Semester eingeplant.'));
+        } else {
+          semEntries.forEach((entry) => {
+            const card = buildEntryCard(entry, semMeta, passedLp);
+            if (card) list.appendChild(card);
+          });
+        }
+        colCard.appendChild(list);
+
+        if (openAddSemester === semMeta.id) {
+          colCard.appendChild(buildAddForm(semMeta));
+        } else {
+          const addBtn = createEl('button', 'plan-btn plan-add-trigger', '+ Modul hinzufügen');
+          addBtn.type = 'button';
+          addBtn.addEventListener('click', () => {
+            openAddSemester = semMeta.id;
+            confirmingDeleteCode = null;
+            renderPlan();
+          });
+          colCard.appendChild(addBtn);
+        }
+
+        columnsContainer.appendChild(colCard);
+      });
+    }
+
+    resetBtn.addEventListener('click', () => {
+      entries = INITIAL_PLAN_ENTRIES.map((item) => ({ ...item }));
+      passedCodes = new Set(BASE_PASSED_CODES);
+      openAddSemester = null;
+      confirmingDeleteCode = null;
+      renderPlan();
+    });
+
+    renderPlan();
+  }
+
+  mountStudyPlanDemo();
+
   // 5. Aktive Navigations-Hervorhebung (Scroll-Spy) & Scroll-Reveal
   const navLinks = Array.from(document.querySelectorAll('.nav-link[href^="#"]'));
   const sections = navLinks

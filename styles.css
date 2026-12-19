@@ -1845,3 +1845,387 @@ a {
   flex-wrap: wrap;
   gap: 0.75rem;
 }
+
+/* ===== US-70: Interaktive Studienplan-Demo (#panel-plan) ===== */
+.plan-page-header {
+  align-items: center;
+}
+
+.plan-gesamt-lp {
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.plan-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.plan-base-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  background: var(--htw-green-soft);
+  color: var(--htw-green-dark);
+}
+
+.plan-semester-liste {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  align-items: start;
+}
+
+.plan-semester-card {
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.plan-semester-card.ueberlast {
+  border-color: var(--htw-orange);
+  background: #fffaf6;
+  box-shadow: 0 0 0 1px rgba(255, 95, 0, 0.24);
+}
+
+.plan-semester-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.plan-semester-header h5 {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.plan-summen {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.plan-summe strong {
+  color: var(--text-main);
+}
+
+.plan-semester-card.ueberlast .plan-summe--lp strong {
+  color: #b34200;
+}
+
+.plan-warnung {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding: 0.48rem 0.6rem;
+  border-radius: 6px;
+  border-left: 3px solid var(--htw-orange);
+  background: var(--htw-orange-soft);
+  color: #8c3300;
+  font-size: 0.77rem;
+  line-height: 1.4;
+}
+
+.plan-warnung-icon {
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+.plan-eintraege {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.plan-leer-hinweis {
+  margin: 0;
+  padding: 0.85rem 0.6rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  border: 1px dashed var(--border-subtle);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+/* Modulkarte (orientiert an plan-entry.component.ts) */
+.plan-eintrag {
+  background: #ffffff;
+  border: 1px solid #d7dcd0;
+  border-left: 4px solid var(--htw-blue);
+  border-radius: 6px;
+  padding: 0.55rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.plan-eintrag--bestanden {
+  border-left-color: var(--htw-green);
+  background: #f8fcf2;
+}
+
+.plan-eintrag--fehler {
+  border-left-color: var(--status-error);
+}
+
+.plan-eintrag-kopf {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.plan-eintrag-kopf-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.38rem;
+  min-width: 0;
+}
+
+.plan-eintrag-kopf-links strong {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-main);
+}
+
+.plan-eintrag-lp {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.plan-badge-bestanden {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
+  background: var(--htw-green-soft);
+  color: var(--htw-green-dark);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.plan-eintrag-fs {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.plan-eintrag-name {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.3;
+}
+
+.plan-eintrag-meta {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+}
+
+.plan-verstoesse {
+  list-style: none;
+  margin: 0.15rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.24rem;
+}
+
+.plan-verstoss {
+  font-size: 0.75rem;
+  line-height: 1.35;
+  padding: 0.26rem 0.45rem;
+  border-radius: 4px;
+  border-left: 3px solid transparent;
+}
+
+.plan-schwere {
+  font-weight: 700;
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  margin-right: 0.25rem;
+}
+
+.plan-verstoss--FEHLER {
+  border-color: var(--status-error);
+  background: var(--status-error-soft);
+}
+
+.plan-verstoss--FEHLER .plan-schwere {
+  color: var(--status-error);
+}
+
+.plan-verstoss--WARNUNG {
+  border-color: var(--htw-orange);
+  background: var(--htw-orange-soft);
+}
+
+.plan-verstoss--WARNUNG .plan-schwere {
+  color: #b34200;
+}
+
+.plan-verstoss--HINWEIS {
+  border-color: var(--htw-blue);
+  background: var(--htw-blue-soft);
+}
+
+.plan-verstoss--HINWEIS .plan-schwere {
+  color: #005c94;
+}
+
+.plan-aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.25rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid #eef1e9;
+}
+
+.plan-btn {
+  appearance: none;
+  border: 1px solid #c6c9c1;
+  background: #ffffff;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 600;
+  padding: 0.28rem 0.55rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.plan-btn:hover:not(:disabled) {
+  border-color: var(--htw-green-dark);
+  background: #f4f8ec;
+}
+
+.plan-btn--passed-active {
+  border-color: var(--htw-green-dark);
+  background: var(--htw-green-soft);
+  color: var(--htw-green-dark);
+}
+
+.plan-btn--danger {
+  color: var(--status-error);
+  border-color: #ebc3c3;
+}
+
+.plan-btn--danger:hover:not(:disabled) {
+  border-color: var(--status-error);
+  background: var(--status-error-soft);
+}
+
+.plan-btn--danger-solid {
+  background: var(--status-error);
+  border-color: var(--status-error);
+  color: #ffffff;
+}
+
+.plan-btn--danger-solid:hover:not(:disabled) {
+  background: #b71c1c;
+  border-color: #b71c1c;
+}
+
+.plan-btn--primary {
+  background: var(--htw-green-dark);
+  border-color: var(--htw-green-dark);
+  color: #ffffff;
+}
+
+.plan-btn--primary:hover:not(:disabled) {
+  background: #365700;
+  border-color: #365700;
+}
+
+.plan-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.plan-move-select {
+  flex: 1 1 120px;
+  min-width: 0;
+  font-size: 0.73rem;
+  padding: 0.26rem 0.4rem;
+}
+
+.plan-bestaetigung {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: 6px;
+  background: var(--status-error-soft);
+  border: 1px solid #f5c6cb;
+  font-size: 0.76rem;
+  color: var(--text-main);
+}
+
+.plan-bestaetigung span {
+  flex: 1 1 100%;
+  font-weight: 600;
+}
+
+.plan-add-trigger {
+  width: 100%;
+  padding: 0.42rem 0.6rem;
+  border-style: dashed;
+  border-color: #b7c0ab;
+  color: var(--htw-green-dark);
+  text-align: center;
+}
+
+.plan-add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.55rem;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.plan-add-form label {
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.plan-add-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+@media (max-width: 720px) {
+  .plan-semester-liste {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
