@@ -465,19 +465,48 @@
             </div>
           </div>
 
-          <!-- Panel 2: Mein Studienplan (Platzhalter für US-70) -->
+          <!-- Panel 2: Mein Studienplan (US-70, orientiert an plan.component.ts & plan-entry.component.ts) -->
           <div class="showcase-panel" id="panel-plan" role="tabpanel" aria-labelledby="tab-plan" hidden>
             <div class="showcase-grid showcase-grid--wide">
               <div class="showcase-info">
                 <span class="status-pill status-pill--blue">Ansicht 2 · /plan</span>
-                <h3>Mein Studienplan</h3>
+                <h3>Mein Studienplan mit Live-Regelprüfung</h3>
                 <p>
-                  Semesterweise Studienplanung mit LP- und SWS-Summen sowie automatischer StuPO-Prüfung auf
-                  Voraussetzungen, Turnus und Überlast.
+                  Semesterweise Studienplanung mit automatischer StuPO- und RStPO-Prüfung. Jede Änderung berechnet
+                  LP-/SWS-Summen, Überlast-Hinweise, Turnus-Warnungen und Voraussetzungsfehler sofort neu.
+                </p>
+                <ul class="mini-callouts">
+                  <li>Laufende LP- &amp; SWS-Summen pro Semester sowie Gesamt-LP-Anzeige</li>
+                  <li>Überlast-Warnung ab <code>&gt; 30 LP</code> pro Semester mit oranger Hervorhebung</li>
+                  <li>Farbige Statusränder (<code>bestanden</code> grün, <code>FEHLER</code> rot) &amp; Meldungen</li>
+                  <li>Verschieben per Dropdown, <em>+ Modul hinzufügen</em>, Bestanden-Toggle &amp; Entfernen</li>
+                </ul>
+                <p class="screenshot-note">
+                  <strong>Interaktive Demo-Vorschau:</strong> Simuliert bereits bestandene Basismodule
+                  (<code>B11</code>, <code>B13</code>, <code>B21</code>, <code>B24</code> · 21 LP) direkt im Browser –
+                  aufgebaut nach <code>plan.component.ts</code> und <code>plan-entry.component.ts</code>.
                 </p>
               </div>
-              <div class="mockup-frame showcase-placeholder">
-                <p>Interaktive Studienplan-Demo mit Semesterspalten und StuPO-Regelprüfung folgt in US-70.</p>
+
+              <div class="mockup-frame real-app-frame" id="demo-plan-app">
+                <div class="real-page-header plan-page-header">
+                  <div>
+                    <h4>Mein Studienplan</h4>
+                    <p class="real-subtitle plan-gesamt-lp" id="demo-plan-total-lp" aria-live="polite">
+                      Gesamt: 0 LP
+                    </p>
+                  </div>
+                  <div class="plan-header-actions">
+                    <span class="plan-base-badge" id="demo-plan-passed-info">
+                      Basis bestanden: B11, B13, B21, B24 (21 LP)
+                    </span>
+                    <button type="button" class="real-reset-btn" id="demo-plan-reset">
+                      Zurücksetzen
+                    </button>
+                  </div>
+                </div>
+
+                <div class="plan-semester-liste" id="demo-plan-columns" aria-live="polite"></div>
               </div>
             </div>
           </div>
